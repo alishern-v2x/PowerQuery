@@ -1,0 +1,6 @@
+let
+    Source = Excel.CurrentWorkbook(),
+    FilteredTables = Table.SelectRows(Source, each Text.StartsWith([Name], "htbl_")),
+    Combined = Table.Combine(FilteredTables[Content])
+in
+    Combined
